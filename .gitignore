@@ -1,0 +1,19 @@
+# Entornos virtuales y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Archivos de datos y auditoría generados en ejecución local
+expedientes.json
+bitacora_auditoria.log
+*.log
+reportes_auditoria/
+certificados_emitidos/
+
+# Archivos de sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
