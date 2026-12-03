@@ -1,5 +1,6 @@
 import os
 import stat
+import re
 from datetime import datetime
 from fpdf import FPDF
 
@@ -82,6 +83,17 @@ class Expediente:
 
         if not cargar_desde_db:
             self._evaluar_aprobacion_automatica(correlativo)
+    @staticmethod
+    def _validar_formato_recibo(recibo: str) -> str:
+            """Permite vacío (para evaluar rechazo por falta de pago) o formato válido REC-XXXX."""
+            recibo = recibo.strip().upper()
+            if recibo == "":
+                return ""
+            if not re.match(r"^REC-[A-Z0-9]{4,12}$", recibo):
+                raise ValidacionError(
+                    "Formato de recibo inválido. Debe iniciar con 'REC-' seguido de 4 a 12 dígitos/letras (ej. REC-0045821)."
+                )
+            return recibo
 
     def _evaluar_aprobacion_automatica(self, correlativo: int) -> None:
         self.trazabilidad.append("Evaluado")
@@ -280,3 +292,4 @@ class Expediente:
         exp.detalle_itse = data["detalle_itse"]
         exp.trazabilidad = data["trazabilidad"]
         return exp
+   
