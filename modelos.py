@@ -2,7 +2,13 @@ import os
 import stat
 import re
 from datetime import datetime
-from fpdf import FPDF
+try:
+    from fpdf import FPDF
+except ImportError as exc:
+    raise ImportError(
+        "Falta la librería 'fpdf2' necesaria para generar los certificados en PDF.\n"
+        "Instálala ejecutando en la terminal: pip install fpdf2"
+    ) from exc
 
 
 class ValidacionError(Exception):

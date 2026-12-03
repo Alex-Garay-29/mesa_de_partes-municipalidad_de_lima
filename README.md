@@ -22,10 +22,12 @@ El código está organizado de forma modular separando responsabilidades:
 * Yupan Escobar, Oscar Miguel
 * **Curso:** Fundamentos de Programación (CIIN1205P) - Universidad Privada del Norte (UPN), 2026.
 ---
-
 ## Instalación y Ejecución
+
+> **⚠️ Requisito indispensable (`fpdf2`):** Este sistema utiliza la librería **`fpdf2`** para generar los certificados oficiales de licencia en formato PDF. Si utilizas un entorno virtual (`.venv`), asegúrate de activarlo antes de instalar las dependencias.
 
 1. **Clonar el repositorio:**
    ```bash
    git clone [https://github.com/Alex-Garay-29/mesa_de_partes-municipalidad_de_lima.git](https://github.com/Alex-Garay-29/mesa_de_partes-municipalidad_de_lima.git)
    cd mesa_de_partes-municipalidad_de_lima
+
